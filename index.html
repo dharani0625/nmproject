@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather App</title>
+  <title>Weather – Tamil Nadu</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #e0f7fa;
+      background: #f0f8ff;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -16,7 +16,7 @@
     }
 
     .container {
-      background: white;
+      background: #ffffff;
       padding: 20px;
       border-radius: 10px;
       text-align: center;
@@ -24,39 +24,20 @@
       width: 300px;
     }
 
-    input, button {
-      padding: 10px;
-      margin: 10px 0;
-      width: 100%;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
+    h1 {
+      margin-bottom: 10px;
     }
 
-    button {
-      background-color: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    #weatherResult p {
+    p {
       margin: 5px 0;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Weather App</h1>
-    <input type="text" id="cityInput" placeholder="Enter city name" />
-    <button id="searchBtn">Get Weather</button>
-    <div id="weatherResult" class="hidden">
-      <h2 id="cityName"></h2>
-      <p id="temperature"></p>
+    <h1>Weather – Tamil Nadu</h1>
+    <div id="weatherResult">
+      <p id="temperature">Loading...</p>
       <p id="description"></p>
       <p id="wind"></p>
     </div>
@@ -64,31 +45,24 @@
 
   <script>
     const apiKey = "YOUR_API_KEY"; // 🔑 Replace with your OpenWeatherMap API key
-    const searchBtn = document.getElementById("searchBtn");
-    const cityInput = document.getElementById("cityInput");
-    const weatherResult = document.getElementById("weatherResult");
+    const city = "Tamil Nadu";
 
-    searchBtn.addEventListener("click", () => {
-      const city = cityInput.value.trim();
-      if (!city) return alert("Please enter a city name");
-
-      fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
-        .then(response => {
-          if (!response.ok) throw new Error("City not found");
-          return response.json();
-        })
-        .then(data => {
-          document.getElementById("cityName").textContent = data.name;
-          document.getElementById("temperature").textContent = `Temperature: ${data.main.temp} °C`;
-          document.getElementById("description").textContent = `Condition: ${data.weather[0].description}`;
-          document.getElementById("wind").textContent = `Wind Speed: ${data.wind.speed} m/s`;
-          weatherResult.classList.remove("hidden");
-        })
-        .catch(error => {
-          alert(error.message);
-          weatherResult.classList.add("hidden");
-        });
-    });
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+      .then(response => {
+        if (!response.ok) throw new Error("Weather data not found");
+        return response.json();
+      })
+      .then(data => {
+        document.getElementById("temperature").textContent = `Temperature: ${data.main.temp} °C`;
+        document.getElementById("description").textContent = `Condition: ${data.weather[0].description}`;
+        document.getElementById("wind").textContent = `Wind Speed: ${data.wind.speed} m/s`;
+      })
+      .catch(error => {
+        document.getElementById("temperature").textContent = "Error loading weather data";
+        document.getElementById("description").textContent = "";
+        document.getElementById("wind").textContent = "";
+        console.error(error);
+      });
   </script>
 </body>
 </html>
